@@ -1,1 +1,1 @@
-Large output files are not included in this repository. This folder documents expected output locations.
+This directory contains publication-ready summary results, numerical data underlying the main figures, and supplementary tables associated with the manuscript.
