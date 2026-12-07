@@ -1,0 +1,3 @@
+polyphen_group	n	mean_score	median_score	min_score	max_score
+benign	1368865	-1.026454409053075	-0.72265625	-15.3203125	12.8125
+probably_damaging	490351	-4.51476679529928	-4.38671875	-17.296875	8.609375

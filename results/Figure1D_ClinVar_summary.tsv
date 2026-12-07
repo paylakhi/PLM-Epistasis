@@ -1,0 +1,4 @@
+clinvar_group	n	mean_score	median_score	min_score	max_score
+Benign/Likely benign	213198	-2.172777777976268	-1.388671875	-16.640625	11.6796875
+Pathogenic/Likely pathogenic	2039	-5.206212977792423	-5.25390625	-14.6640625	4.61328125
+VUS/Conflicting	234009	-2.4153215400753147	-1.6640625	-16.46875	10.953125
