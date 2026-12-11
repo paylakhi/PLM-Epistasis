@@ -41,7 +41,6 @@ def add_af(reg, path):
     h = h.merge(reg[keys], on=keys, how='inner', validate='many_to_one')
     for c in hc:
         h[c] = pd.to_numeric(h[c], errors='coerce')
-    # Check all repeated keys agree, including missingness; don't arbitrarily pick one.
     distinct = h.drop_duplicates(keys + hc)
     bad = distinct.duplicated(keys, keep=False)
     if bad.any():
@@ -61,7 +60,6 @@ def add_af(reg, path):
     print(f'AF-product QC: zero={n_zero:,}; missing={n_missing:,}; nonfinite={n_nonfinite:,}; negative={n_negative:,}', flush=True)
     if n_nonfinite or n_negative:
         raise ValueError('Invalid AF products (missing, infinite, or negative); inspect haplotype counts')
-    # Zero AF products belong to the lowest AF-product category, as in the original regression.
     h['AF_bin'] = pd.cut(h['AF_product'], [-np.inf, 1e-8, 1e-7, 1e-6, np.inf], labels=AF_LABELS, right=False)
     return reg.merge(h[keys + ['AF_bin']], on=keys, how='left', validate='one_to_one')
 
@@ -92,7 +90,6 @@ def read_vesm_files(base, valid_keys, out):
         v['d1'] = np.where(forward, old_d1, old_d2)
         v['d2'] = np.where(forward, old_d2, old_d1)
         v = v[['gene', 'pair_key', 'd1', 'd2', 'E_cond']]
-        # Filter immediately to avoid storing the entire 15k-gene corpus.
         v = v.merge(valid_keys, on=['gene', 'pair_key'], how='inner', validate='many_to_one')
         if not v.empty:
             pieces.append(v)
